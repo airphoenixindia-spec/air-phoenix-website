@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="AIR PHOENIX — Indian Roots. Global Ambition. A new vision for Indian aviation is taking shape.">
+  <title>AIR PHOENIX — RISE BEYOND.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pearl: #f7f8fa; --white: #ffffff; --gold: #c9a34a;
+      --gold-dark: #96712d; --teal: #008f95; --midnight: #102d3a;
+      --ink: #18313a; --muted: #62747a; --line: #e6e9eb;
+      --shadow: 0 22px 60px rgba(16,45,58,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--pearl); font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .top-note { background: var(--midnight); color: #eaf1f1; text-align: center; padding: 9px 15px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(247,248,250,.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(16,45,58,.08); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand img { width: 49px; height: 57px; object-fit: contain; }
+    .brand-name { font-family: "Playfair Display", serif; font-size: 23px; letter-spacing: .07em; color: var(--midnight); line-height: 1; }
+    .brand-tag { color: var(--gold-dark); font-size: 9px; letter-spacing: .28em; margin-top: 7px; }
+    nav { display: flex; align-items: center; gap: 26px; font-size: 13px; color: #40545b; }
+    nav a:hover { color: var(--teal); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 13px 21px; background: var(--gold); color: #172d32; font-weight: 700; font-size: 12px; letter-spacing: .04em; border: 1px solid var(--gold); transition: .2s ease; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201,163,74,.25); }
+    .menu { display:none; background:none; border:0; color:var(--midnight); font-size:26px; }
+    .hero { padding: 46px 0 68px; }
+    .hero-panel { display:grid; grid-template-columns: .88fr 1.12fr; align-items:center; overflow:hidden; min-height:500px; border-radius:28px; background:var(--white); box-shadow:var(--shadow); border:1px solid #edf0f1; }
+    .hero-copy { padding: 58px 10px 58px 58px; position:relative; z-index:1; }
+    .eyebrow { color:var(--teal); text-transform:uppercase; letter-spacing:.22em; font-size:10px; font-weight:700; }
+    h1,h2,h3 { font-family:"Playfair Display",serif; font-weight:500; }
+    h1 { font-size:clamp(42px,5.4vw,70px); line-height:1.02; letter-spacing:.015em; color:var(--midnight); margin:18px 0 12px; }
+    .rise { font-family:"Playfair Display",serif; color:var(--gold-dark); letter-spacing:.24em; font-size:16px; }
+    .hero-copy p { color:var(--muted); line-height:1.8; max-width:420px; font-size:15px; margin:24px 0 30px; }
+    .hero-art { height:100%; min-height:420px; position:relative; background:linear-gradient(135deg,#eaf1f1,#f9f6ef); }
+    .hero-art img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:center; }
+    .hero-art:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.25),transparent 36%); pointer-events:none; }
+    .hero-caption { position:absolute; bottom:22px; right:22px; z-index:2; background:rgba(255,255,255,.88); padding:10px 14px; border-radius:8px; color:var(--midnight); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .disclaimer { margin:14px 6px 0; color:#78878b; font-size:10px; line-height:1.6; }
+    section { padding:74px 0; }
+    .section-head { max-width:690px; margin-bottom:34px; }
+    .section-head h2 { font-size:clamp(32px,4vw,48px); color:var(--midnight); margin:12px 0; }
+    .section-head p { color:var(--muted); line-height:1.8; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; }
+    .about-card, .value-card, .journey-card, .contact-card { background:var(--white); border:1px solid var(--line); border-radius:20px; padding:30px; box-shadow:0 10px 35px rgba(16,45,58,.04); }
+    .about-card h3 { font-size:27px; margin:0 0 14px; color:var(--midnight); }
+    .about-card p { color:var(--muted); line-height:1.85; font-size:14px; margin:0; }
+    .brand-mark { background:var(--midnight); color:white; border-radius:20px; padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:230px; }
+    .brand-mark img { width:110px; height:110px; object-fit:contain; }
+    .brand-mark strong { font-family:"Playfair Display",serif; font-size:25px; letter-spacing:.12em; margin-top:10px; }
+    .brand-mark span { color:#e1c47f; font-size:10px; letter-spacing:.28em; margin-top:7px; }
+    .values { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .value-card { padding:24px 20px; }
+    .value-icon { color:var(--gold-dark); font-size:25px; margin-bottom:16px; }
+    .value-card h3 { font-size:20px; color:var(--midnight); margin:0 0 9px; }
+    .value-card p { color:var(--muted); font-size:12px; line-height:1.7; margin:0; }
+    .journey-wrap { background:#edf3f3; }
+    .journey-card { display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .journey-card h2 { color:var(--midnight); font-size:36px; margin:0 0 10px; }
+    .journey-card p { color:var(--muted); line-height:1.7; max-width:680px; margin:0; font-size:14px; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .contact-card h3 { font-size:25px; color:var(--midnight); margin:0 0 12px; }
+    .contact-card p { color:var(--muted); font-size:13px; line-height:1.7; }
+    .contact-link { color:var(--teal); font-weight:700; overflow-wrap:anywhere; }
+    footer { background:var(--midnight); color:#eaf0ef; padding:35px 0; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .footer-brand { display:flex; align-items:center; gap:12px; }
+    .footer-brand img { width:42px; height:48px; object-fit:contain; }
+    .footer-brand strong { font-family:"Playfair Display",serif; letter-spacing:.12em; }
+    .footer-small { color:#b9c8c9; font-size:11px; line-height:1.7; text-align:right; }
+    .footer-small a { color:#e1c47f; }
+    @media (max-width:850px) {
+      nav { gap:14px; font-size:11px; }
+      .hero-panel { grid-template-columns:1fr; }
+      .hero-copy { padding:42px 34px 26px; }
+      .hero-art { min-height:300px; }
+      .values { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:620px) {
+      .container { width:min(100% - 30px,1160px); }
+      .nav { min-height:70px; }
+      .brand { min-width:0; }
+      .brand img { width:39px; height:46px; }
+      .brand-name { font-size:18px; }
+      .brand-tag { font-size:8px; }
+      nav { display:none; position:absolute; top:70px; left:0; right:0; background:var(--pearl); padding:20px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      nav.open { display:flex; }
+      .menu { display:block; }
+      .nav-cta { display:none; }
+      .hero { padding:24px 0 44px; }
+      .hero-panel { border-radius:19px; }
+      .hero-copy { padding:34px 24px 20px; }
+      .hero-art { min-height:230px; }
+      section { padding:52px 0; }
+      .about-grid,.contact-grid { grid-template-columns:1fr; }
+      .values { grid-template-columns:1fr 1fr; gap:10px; }
+      .value-card { padding:18px 14px; }
+      .journey-card { flex-direction:column; align-items:flex-start; padding:24px; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+      .footer-small { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">An Indian aviation venture in development · RISE BEYOND.</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="AIR PHOENIX home">
+        <img src="assets/phoenix-logo.png" alt="AIR PHOENIX Phoenix emblem">
+        <div><div class="brand-name">AIR PHOENIX</div><div class="brand-tag">RISE BEYOND.</div></div>
+      </a>
+      <nav id="mainNav">
+        <a href="#about">About</a><a href="#vision">Vision</a><a href="#values">Our Values</a><a href="#journey">Our Journey</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Connect with us ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Indian Roots · Global Ambition</div>
+          <h1>A new journey<br>is taking shape.</h1>
+          <div class="rise">RISE BEYOND.</div>
+          <p>We are developing a modern Indian aviation venture inspired by possibility, connection and a new generation of travellers.</p>
+          <a class="button" href="#about">Discover AIR PHOENIX&nbsp; →</a>
+        </div>
+        <div class="hero-art">
+          <img src="assets/air-phoenix-aircraft-concept.png" alt="Concept artwork of a pearl-white AIR PHOENIX aircraft with Indian tricolour tail and gold-and-teal detailing">
+          <div class="hero-caption">A vision in development</div>
+        </div>
+      </div>
+      <p class="disclaimer">Aircraft shown is conceptual brand artwork. AIR PHOENIX is not currently operating commercial flights. No flight bookings are available.</p>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Who we are</div>
+          <h2>Built around the journeys that matter.</h2>
+          <p>Every journey has a reason — a new opportunity, a family reunion, a business ambition or an adventure waiting to begin.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>About AIR PHOENIX</h3>
+            <p>AIR PHOENIX is an Indian aviation venture in development, driven by a vision to make air travel more connected, convenient and customer-focused. Our ambition is to bring together modern thinking, digital convenience, dependable service and the warmth of Indian hospitality. We are working to build the foundations for a responsible aviation business, with safety and regulatory compliance at its core.</p>
+          </div>
+          <div class="brand-mark">
+            <img src="assets/phoenix-logo.png" alt="Selected champagne-gold AIR PHOENIX emblem">
+            <strong>AIR PHOENIX</strong>
+            <span>RISE BEYOND.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" style="background:#fff">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our vision & mission</div>
+          <h2>Indian ambition, looking beyond.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card"><h3>Our Vision</h3><p>To build a trusted Indian aviation brand that connects people, places and possibilities, and earns confidence through consistent performance.</p></div>
+          <div class="about-card"><h3>Our Mission</h3><p>To develop a customer-focused airline concept that brings together safety, reliability, digital convenience and thoughtful Indian hospitality, supported by disciplined and responsible growth.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="values">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What guides us</div>
+          <h2>Our values take us forward.</h2>
+          <p>The principles we intend to build into every decision as the venture develops.</p>
+        </div>
+        <div class="values">
+          <article class="value-card"><div class="value-icon">✧</div><h3>Safety first</h3><p>Safety, regulatory compliance and operational discipline must come before everything else.</p></article>
+          <article class="value-card"><div class="value-icon">♡</div><h3>Customer commitment</h3><p>We aim to earn trust through thoughtful service, clarity and respect for every traveller.</p></article>
+          <article class="value-card"><div class="value-icon">✦</div><h3>Innovation always</h3><p>We welcome technology and fresh thinking that can make journeys simpler and better.</p></article>
+          <article class="value-card"><div class="value-icon">❋</div><h3>Indian hospitality</h3><p>We believe in warmth, dignity and genuine care for people from every background.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="journey-wrap" id="journey">
+      <section>
+        <div class="container">
+          <div class="journey-card">
+            <div><div class="eyebrow">Our journey</div><h2>A vision taking flight.</h2><p>AIR PHOENIX is currently in its development stage. We are working on the research, planning and foundations required to responsibly pursue this ambition. Follow this space for verified updates as the journey progresses.</p></div>
+            <a class="button" href="#contact">Stay connected&nbsp; →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Get in touch</div>
+          <h2>Let's start a conversation.</h2>
+          <p>For business, partnership and general enquiries, use the contact details below once the official mailbox is activated.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Business & partnerships</h3><p>For collaboration ideas, business enquiries and partnership conversations.</p><a class="contact-link" href="mailto:hello@airphoenix.in">hello@airphoenix.in</a></div>
+          <div class="contact-card"><h3>Follow our journey</h3><p>Our official social profiles will be linked here after the handles are secured and activated.</p><p><strong>Instagram · X · LinkedIn</strong><br><span style="color:#78878b;font-size:11px">Social links coming soon</span></p></div>
+        </div>
+        <p class="disclaimer">The contact email shown is a proposed address and must be created and tested before publishing this website. The name AIR PHOENIX and related brand assets are working brand choices; trademark and domain clearance have not yet been confirmed.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand"><img src="assets/phoenix-logo.png" alt=""><div><strong>AIR PHOENIX</strong><div style="font-size:9px;letter-spacing:.25em;color:#e1c47f;margin-top:5px">RISE BEYOND.</div></div></div>
+      <div class="footer-small">Indian Roots. Global Ambition.<br>© <span id="year"></span> AIR PHOENIX · Venture in development</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('mainNav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
